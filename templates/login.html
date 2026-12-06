@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Login - CivicConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf1f9, #dce8f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 32px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(30,58,95,0.12);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a5f;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin: 10px 0 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+            color: #263f5e;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #d5deea;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #24588a;
+            box-shadow: 0 0 0 3px rgba(36,88,138,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 27px;
+            background: #24588a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173d66;
+        }
+
+        .message {
+            background: #fff0f0;
+            color: #c0392b;
+            border: 1px solid #f2caca;
+            padding: 11px;
+            border-radius: 7px;
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        a {
+            color: #24588a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">CC</div>
+
+        <h2>CivicConnect</h2>
+
+        <p class="subtitle">
+            Citizen Login
+            <br>
+            Access your account and track your complaints.
+        </p>
+
+        <form action="/login" method="POST">
+
+            <label>Username or Email</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username or email"
+                autocomplete="username"
+                required>
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit">
+                Login to Your Account
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="message">{{ error }}</div>
+        {% endif %}
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </div>
+
+        <div class="back-home">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect - Home</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #26364a;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a9d4ff;
+        }
+
+        .nav-button {
+            background: white;
+            color: #17365d;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #e2efff, #f7fbff);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #17365d;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #52647a;
+            margin-bottom: 15px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .main-button:hover,
+        .login-button:hover {
+            background: #104b7d;
+        }
+
+        section {
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        section h2 {
+            color: #17365d;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #65758b;
+            margin-bottom: 30px;
+        }
+
+        .login-section {
+            background: #edf3fa;
+        }
+
+        .login-list,
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .login-card,
+        .category {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 12px;
+            width: 270px;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.09);
+            transition: transform 0.2s;
+        }
+
+        .login-card:hover,
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .login-card h3,
+        .category h3 {
+            color: #17365d;
+            margin-bottom: 12px;
+        }
+
+        .login-card p,
+        .category p {
+            color: #65758b;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+        }
+
+        .login-button {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .register-link {
+            display: block;
+            margin-top: 18px;
+            color: #1769aa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about p {
+            color: #65758b;
+            line-height: 1.9;
+            margin: 15px 0;
+        }
+
+        .about h3 {
+            color: #1769aa;
+            margin-top: 25px;
+        }
+
+        footer {
+            background: #17365d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .login-card,
+            .category {
+                width: 100%;
+                max-width: 330px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="home">
+    <h2>CivicConnect</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="/login" class="nav-button">Citizen Login</a>
+        <a href="/admin-login" class="nav-button">Admin Login</a>
+        <a href="/officer-login" class="nav-button">Officer Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to CivicConnect!</h1>
+
+        <p><strong>Crowdsourced Civic Issue Reporting and Resolution System</strong></p>
+
+        <p>
+            Report public issues, track complaints and help
+            make your city cleaner, safer and better.
+        </p>
+
+        <a href="/login" class="main-button">Get Started</a>
+    </div>
+</section>
+
+<section class="login-section">
+    <h2>Choose Your Login</h2>
+    <p class="section-description">
+        Select your role to access CivicConnect
+    </p>
+
+    <div class="login-list">
+
+        <div class="login-card">
+            <div class="card-icon">👤</div>
+            <h3>Citizen</h3>
+            <p>
+                Report public issues, upload photos
+                and track your complaint status.
+            </p>
+            <a href="/login" class="login-button">Citizen Login</a>
+            <a href="/register" class="register-link">
+                New user? Register here
+            </a>
+        </div>
+
+        <div class="login-card">
+            <div class="card-icon">🛡️</div>
+            <h3>Administrator</h3>
+            <p>
+                Manage complaints, verify reports
+                and assign officers to departments.
+            </p>
+            <a href="/admin-login" class="login-button">
+                Admin Login
+            </a>
+        </div>
+
+        <div class="login-card">
+            <div class="card-icon">🏢</div>
+            <h3>Department Officer</h3>
+            <p>
+                View assigned complaints, update progress
+                and resolve public issues.
+            </p>
+            <a href="/officer-login" class="login-button">
+                Officer Login
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Common Public Issues</h2>
+    <p class="section-description">
+        Citizens can report the following problems
+    </p>
+
+    <div class="category-list">
+        <div class="category">
+            <div class="card-icon">🛣️</div>
+            <h3>Road Damage</h3>
+            <p>Report damaged roads and potholes.</p>
+        </div>
+
+        <div class="category">
+            <div class="card-icon">🗑️</div>
+            <h3>Garbage Overflow</h3>
+            <p>Report overflowing garbage bins.</p>
+        </div>
+
+        <div class="category">
+            <div class="card-icon">💧</div>
+            <h3>Water Leakage</h3>
+            <p>Report water leakage problems.</p>
+        </div>
+
+        <div class="category">
+            <div class="card-icon">💡</div>
+            <h3>Streetlight Problems</h3>
+            <p>Report streetlight issues in your area.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="about-content">
+        <h2>About CivicConnect</h2>
+
+        <p>
+            CivicConnect is a web-based civic issue reporting
+            and resolution system that connects citizens,
+            administrators and department officers.
+        </p>
+
+        <h3>Our Objective</h3>
+        <p>
+            To make public issue reporting easier,
+            faster and more transparent.
+        </p>
+
+        <h3>Our Features</h3>
+        <p>
+            AI-based complaint classification, photo upload,
+            map-based location selection, admin verification,
+            officer assignment and complaint status tracking.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 CivicConnect. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

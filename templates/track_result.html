@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Tracking Result - CivicConnect</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .photo-section {
+            padding: 15px 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .complaint-photo {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 12px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #1e3a5f;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">CivicConnect</h2>
+</header>
+
+<div class="container">
+
+    <h2>Complaint Tracking Result</h2>
+
+    <div class="detail">
+        <strong>Complaint ID:</strong> {{ complaint[0] }}
+    </div>
+
+    <div class="detail">
+        <strong>Category:</strong> {{ complaint[1] }}
+    </div>
+
+    <div class="detail">
+        <strong>Description:</strong> {{ complaint[2] }}
+    </div>
+
+    <div class="detail">
+        <strong>Location:</strong> {{ complaint[3] }}
+    </div>
+
+    <div class="detail">
+        <strong>Status:</strong>
+        <span class="status">{{ complaint[4] }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Submitted Date:</strong> {{ complaint[5] }}
+    </div>
+
+    <!-- Uploaded Complaint Photo -->
+    <div class="photo-section">
+
+        <strong>Complaint Photo:</strong>
+
+        {% if complaint[6] %}
+
+            <br>
+
+            <img
+                src="{{ url_for('uploaded_file', filename=complaint[6]) }}"
+                alt="Uploaded Complaint Photo"
+                class="complaint-photo"
+            >
+
+        {% else %}
+
+            <p>No photo uploaded.</p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/track">Track Another Complaint</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+uploads/*
+!uploads/.gitkeep
+instance/
+*.sql
+reset_db_password.py

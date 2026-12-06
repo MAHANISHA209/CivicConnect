@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Complaint - CivicConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            width: 400px;
+            max-width: calc(100% - 60px);
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #2d5986;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CivicConnect</h2>
+</header>
+
+<div class="container">
+
+    <h2>Track Your Complaint</h2>
+
+    <form action="/track-complaint" method="POST">
+
+        <label>Enter Complaint ID</label>
+
+        <input type="number"
+               name="complaint_id"
+               placeholder="Enter your Complaint ID"
+               min="1"
+               required>
+
+        <button type="submit">Track Complaint</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

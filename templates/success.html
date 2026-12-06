@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted - CivicConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #263445;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            font-size: 42px;
+            line-height: 75px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+            font-size: 27px;
+        }
+
+        .details {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .details p {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons a {
+            display: block;
+            text-decoration: none;
+            padding: 13px;
+            margin-top: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .secondary {
+            background: #e5eaf0;
+            color: #1e3a5f;
+        }
+
+        @media (max-width: 480px) {
+            .success-card {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Complaint Submitted Successfully!</h1>
+
+    <p>Your complaint has been recorded in CivicConnect.</p>
+
+    <div class="details">
+        <p><strong>Complaint ID:</strong> {{ complaint_id }}</p>
+
+        <p><strong>AI Predicted Category:</strong> {{ category }}</p>
+
+        <p><strong>Latitude:</strong> {{ latitude if latitude else 'Not provided' }}</p>
+
+        <p><strong>Longitude:</strong> {{ longitude if longitude else 'Not provided' }}</p>
+    </div>
+
+    <div class="buttons">
+        <a href="{{ url_for('track_complaint') }}" class="primary">
+            Track Complaint
+        </a>
+
+        <a href="{{ url_for('citizen_dashboard') }}" class="secondary">
+            Back to Citizen Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

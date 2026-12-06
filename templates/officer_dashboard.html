@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicConnect - Officer Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        header {
+            background: linear-gradient(120deg, #142d4e, #24588a);
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .logout {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #1e3a5f;
+            margin: 0 0 10px;
+            font-size: 27px;
+        }
+
+        .welcome p {
+            color: #718096;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #1e3a5f;
+            font-size: 21px;
+            margin: 28px 0 16px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #24588a;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            max-width: 300px;
+        }
+
+        .summary-card h3 {
+            color: #718096;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .summary-card h2 {
+            color: #1e3a5f;
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e8edf3;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f5f8fc;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff2d5;
+            color: #a66b00;
+        }
+
+        .in-progress {
+            background: #dceeff;
+            color: #1766a5;
+        }
+
+        .resolved {
+            background: #d9f5e8;
+            color: #16734e;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #d5deea;
+            border-radius: 6px;
+            background: white;
+            margin-bottom: 7px;
+        }
+
+        button {
+            padding: 9px 14px;
+            background: #24588a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #173d66;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #718096;
+            padding: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 18px auto;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CivicConnect | Officer Panel</h2>
+
+    <a class="logout" href="{{ url_for('officer_logout') }}">
+        Logout
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Development Officer Dashboard</h1>
+
+        <p>
+            Welcome! View your assigned civic complaints
+            and update their resolution progress.
+        </p>
+    </div>
+
+    <h2 class="section-title">Work Overview</h2>
+
+    <div class="summary-card">
+        <h3>Total Assigned Complaints</h3>
+        <h2>{{ complaints|length }}</h2>
+    </div>
+
+    <h2 class="section-title">Assigned Complaints</h2>
+
+    <div class="panel">
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>#{{ complaint[0] }}</td>
+
+                        <td>{{ complaint[1] }}</td>
+
+                        <td>{{ complaint[2] }}</td>
+
+                        <td>{{ complaint[3] }}</td>
+
+                        <td>
+                            {% if complaint[4] == 'Pending' %}
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% elif complaint[4] == 'In Progress' %}
+                                <span class="status in-progress">
+                                    In Progress
+                                </span>
+
+                            {% elif complaint[4] == 'Resolved' %}
+                                <span class="status resolved">
+                                    Resolved
+                                </span>
+
+                            {% else %}
+                                {{ complaint[4] }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ url_for('officer_update_status',
+                                  complaint_id=complaint[0]) }}">
+
+                                <select name="status" required>
+
+                                    <option value="In Progress"
+                                        {% if complaint[4] == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if complaint[4] == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No complaints assigned yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CivicConnect - Crowdsourced Civic Issue Reporting and Resolution System
+</footer>
+
+</body>
+</html>

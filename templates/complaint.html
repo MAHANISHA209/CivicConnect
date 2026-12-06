@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue - CivicConnect</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        header {
+            background: linear-gradient(120deg, #142d4e, #24588a);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .home-link {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .home-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            width: 92%;
+            max-width: 750px;
+            margin: 35px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .heading p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ai-info {
+            padding: 16px;
+            background: #eaf2fb;
+            border-left: 5px solid #24588a;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .ai-info strong {
+            color: #1e3a5f;
+        }
+
+        .ai-info p {
+            margin: 7px 0 0;
+            color: #52657c;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-section {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #263f5e;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #dc4545;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5deea;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #24588a;
+            box-shadow: 0 0 0 3px rgba(36,88,138,0.1);
+        }
+
+        textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        #map {
+            height: 350px;
+            width: 100%;
+            border-radius: 9px;
+            border: 1px solid #d5deea;
+            margin-top: 10px;
+            z-index: 1;
+        }
+
+        .map-info {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.5;
+            margin-top: 9px;
+        }
+
+        .location-button {
+            width: 100%;
+            margin-top: 13px;
+            padding: 12px;
+            background: #26734d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .location-button:hover {
+            background: #1c593b;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px dashed #9aadc2;
+            border-radius: 7px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        #photoPreview {
+            display: none;
+            max-width: 100%;
+            max-height: 220px;
+            margin-top: 13px;
+            border-radius: 9px;
+            border: 1px solid #d5deea;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 15px;
+            background: #24588a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .submit-button:hover {
+            background: #173d66;
+        }
+
+        .privacy-note {
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+                padding: 20px;
+                margin: 20px auto;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            #map {
+                height: 290px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CivicConnect</h2>
+    <a href="/" class="home-link">Home</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Report a Public Issue</h1>
+        <p>
+            Help improve your community by reporting public problems.
+            Your complaint will be reviewed by the concerned department.
+        </p>
+    </div>
+
+    <div class="ai-info">
+        <strong>AI-Powered Classification</strong>
+        <p>
+            Our AI model analyzes your issue description and automatically
+            predicts the complaint category.
+        </p>
+    </div>
+
+    <form action="/submit-complaint"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="form-section">
+
+            <label>
+                Issue Description <span class="required">*</span>
+            </label>
+
+            <textarea
+                name="description"
+                placeholder="Example: There are many potholes on the main road..."
+                required></textarea>
+
+            <p class="hint">
+                Clearly explain the public issue so the AI can classify it.
+            </p>
+
+        </div>
+
+        <div class="form-section">
+
+            <label>
+                Location / Address <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Enter area, street or village name"
+                required>
+
+        </div>
+
+        <div class="form-section">
+
+            <label>Select Exact Location on Map</label>
+
+            <div id="map"></div>
+
+            <p class="map-info">
+                Click anywhere on the map to select the complaint location.
+                You can also use the current location button.
+            </p>
+
+            <button
+                type="button"
+                class="location-button"
+                onclick="getMyLocation()">
+
+                Use My Current Location
+
+            </button>
+
+            <input type="hidden" name="latitude" id="latitude">
+            <input type="hidden" name="longitude" id="longitude">
+
+            <p class="hint" id="selectedLocation">
+                No map location selected yet.
+            </p>
+
+        </div>
+
+        <div class="form-section">
+
+            <label>Upload Complaint Photo</label>
+
+            <input
+                type="file"
+                name="photo"
+                id="photo"
+                accept="image/png,image/jpeg">
+
+            <p class="hint">
+                Accepted formats: JPG, JPEG and PNG. Maximum size: 5 MB.
+            </p>
+
+            <img id="photoPreview" alt="Selected complaint photo preview">
+
+        </div>
+
+        <button type="submit" class="submit-button">
+            Submit Complaint
+        </button>
+
+        <p class="privacy-note">
+            Please provide accurate information.
+            Your complaint will be processed through CivicConnect.
+        </p>
+
+    </form>
+
+</div>
+
+<footer>
+    CivicConnect - Crowdsourced Civic Issue Reporting and Resolution System
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // Initially show Karur
+    var map = L.map('map').setView([10.9601, 78.0766], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    // Select complaint location
+    function selectLocation(lat, lng) {
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+
+        marker.bindPopup("Selected Complaint Location").openPopup();
+
+        document.getElementById("latitude").value = lat;
+        document.getElementById("longitude").value = lng;
+
+        document.getElementById("selectedLocation").textContent =
+            "Selected coordinates: " +
+            lat.toFixed(6) + ", " + lng.toFixed(6);
+    }
+
+    // Map click event
+    map.on('click', function(e) {
+        selectLocation(e.latlng.lat, e.latlng.lng);
+    });
+
+    // Get current location
+    function getMyLocation() {
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    var lat = position.coords.latitude;
+                    var lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 16);
+
+                    selectLocation(lat, lng);
+
+                },
+
+                function() {
+
+                    alert(
+                        "Unable to get your location. " +
+                        "Please select it manually on the map."
+                    );
+
+                }
+            );
+
+        } else {
+
+            alert("Geolocation is not supported by your browser.");
+
+        }
+    }
+
+    // Image preview and basic file checks
+    document.getElementById("photo").addEventListener("change", function() {
+
+        var file = this.files[0];
+        var preview = document.getElementById("photoPreview");
+
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+
+        if (!file) {
+            return;
+        }
+
+        var allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG or PNG image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Photo size must be less than 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        var reader = new FileReader();
+
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+    // Correct map rendering after page layout
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 200);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CivicConnect</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        header {
+            background: linear-gradient(120deg, #142d4e, #24588a);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .header-links a:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1450px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #1e3a5f;
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .welcome p {
+            color: #718096;
+            margin: 0;
+        }
+
+        .create-officer {
+            display: inline-block;
+            margin-top: 18px;
+            background: #24588a;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .create-officer:hover {
+            background: #173d66;
+        }
+
+        .section-title {
+            color: #1e3a5f;
+            font-size: 21px;
+            margin: 30px 0 17px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #24588a;
+        }
+
+        .card h3 {
+            color: #718096;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .card h2 {
+            color: #1e3a5f;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .card.pending {
+            border-left-color: #e5a000;
+        }
+
+        .card.progress {
+            border-left-color: #2684d9;
+        }
+
+        .card.resolved {
+            border-left-color: #20966b;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+            color: #1e3a5f;
+            margin-top: 0;
+        }
+
+        .map-info {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        #complaintMap {
+            width: 100%;
+            height: 430px;
+            border-radius: 9px;
+            margin-top: 15px;
+            z-index: 1;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf3;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f5f8fc;
+        }
+
+        .complaint-photo {
+            width: 75px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        select {
+            width: 150px;
+            padding: 9px;
+            border: 1px solid #d5deea;
+            border-radius: 6px;
+            background: white;
+            margin-bottom: 7px;
+        }
+
+        button {
+            padding: 9px 14px;
+            background: #24588a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #173d66;
+        }
+
+        .assigned-name {
+            display: block;
+            margin-top: 7px;
+            color: #24588a;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .not-assigned {
+            color: #d18a00;
+        }
+
+        .map-status {
+            margin-top: 12px;
+            color: #52657c;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 18px auto;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            #complaintMap {
+                height: 350px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CivicConnect | Admin Panel</h2>
+
+    <div class="header-links">
+        <a href="{{ url_for('create_officer') }}">Create Officer</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Monitor civic complaints, manage officers and track issue resolution.</p>
+
+        <a class="create-officer"
+           href="{{ url_for('create_officer') }}">
+            + Create Officer Account
+        </a>
+    </div>
+
+    <h2 class="section-title">Complaint Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card pending">
+            <h3>Pending Complaints</h3>
+            <h2>{{ pending }}</h2>
+        </div>
+
+        <div class="card progress">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress }}</h2>
+        </div>
+
+        <div class="card resolved">
+            <h3>Resolved Complaints</h3>
+            <h2>{{ resolved }}</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Complaint Locations Map</h2>
+
+        <p class="map-info">
+            View the locations of reported civic issues on the map.
+        </p>
+
+        <div id="complaintMap"></div>
+
+        <p id="mapStatus" class="map-status">
+            Loading complaint locations...
+        </p>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Complaint Management</h2>
+
+        <p class="map-info">
+            Assign complaints to officers and update their resolution status.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Photo</th>
+                        <th>Assigned Officer</th>
+                        <th>Status Update</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>#{{ complaint[0] }}</td>
+
+                        <td>{{ complaint[1] }}</td>
+
+                        <td>{{ complaint[2] }}</td>
+
+                        <td>{{ complaint[3] }}</td>
+
+                        <td>
+                            {% if complaint[5] %}
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=complaint[5]) }}"
+                                    alt="Complaint photo"
+                                    class="complaint-photo"
+                                >
+                            {% else %}
+                                No photo
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <form
+                                action="{{ url_for('assign_officer', complaint_id=complaint[0]) }}"
+                                method="POST">
+
+                                <select name="officer_id" required>
+
+                                    <option value="">Select Officer</option>
+
+                                    {% for officer in officers %}
+
+                                    <option
+                                        value="{{ officer[0] }}"
+                                        {% if complaint[7] == officer[0] %}selected{% endif %}>
+
+                                        {{ officer[1] }} - {{ officer[2] }}
+
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit">Assign</button>
+
+                            </form>
+
+                            {% if complaint[8] %}
+                                <span class="assigned-name">
+                                    Assigned: {{ complaint[8] }}
+                                </span>
+                            {% else %}
+                                <span class="assigned-name not-assigned">
+                                    Not Assigned
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <form
+                                action="{{ url_for('update_status', complaint_id=complaint[0]) }}"
+                                method="POST">
+
+                                <select name="status">
+
+                                    <option value="Pending"
+                                        {% if complaint[4] == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if complaint[4] == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if complaint[4] == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7">No complaints found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CivicConnect - Crowdsourced Civic Issue Reporting and Resolution System
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    const complaintMap = L.map('complaintMap')
+        .setView([10.9601, 78.0766], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(complaintMap);
+
+    const mapComplaints = {{ map_complaints | tojson }};
+
+    const mapStatus = document.getElementById('mapStatus');
+
+    const markerBounds = [];
+
+    mapComplaints.forEach(function(complaint) {
+
+        const latitude = Number(complaint.latitude);
+        const longitude = Number(complaint.longitude);
+
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 ||
+            latitude > 90 ||
+            longitude < -180 ||
+            longitude > 180
+        ) {
+            return;
+        }
+
+        const marker = L.marker([latitude, longitude])
+            .addTo(complaintMap);
+
+        const popupContent = document.createElement('div');
+
+        const title = document.createElement('strong');
+        title.textContent = 'Complaint ID: ' + complaint.complaint_id;
+
+        const category = document.createElement('p');
+        category.textContent = 'Category: ' + complaint.category;
+
+        const location = document.createElement('p');
+        location.textContent = 'Location: ' + complaint.location;
+
+        const status = document.createElement('p');
+        status.textContent = 'Status: ' + complaint.status;
+
+        popupContent.appendChild(title);
+        popupContent.appendChild(category);
+        popupContent.appendChild(location);
+        popupContent.appendChild(status);
+
+        marker.bindPopup(popupContent);
+
+        markerBounds.push([latitude, longitude]);
+
+    });
+
+    if (markerBounds.length > 0) {
+
+        complaintMap.fitBounds(markerBounds, {
+            padding: [40, 40],
+            maxZoom: 15
+        });
+
+        mapStatus.textContent =
+            markerBounds.length + ' complaint location(s) displayed on the map.';
+
+    } else {
+
+        mapStatus.textContent =
+            'No complaint locations available yet.';
+
+    }
+
+</script>
+
+</body>
+</html>
