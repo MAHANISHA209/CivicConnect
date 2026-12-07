@@ -1,78 +1,55 @@
-# CivicConnect – Crowdsourced Civic Issue Reporting and Resolution System
+# CivicConnect
+### Crowdsourced Civic Issue Reporting and Resolution System
 
-## About the Project
+## 1. About the Project
+CivicConnect is a web-based platform for reporting public issues.
+Citizens can report road damage, garbage, streetlight problems,
+and water leakage through a simple online system.
 
-CivicConnect is a web-based platform designed to help citizens report public issues such as road damage, garbage overflow, streetlight problems, and water leakage.
-
-Citizens can submit complaints with descriptions, photos, and location details. Administrators can verify complaints and assign them to the appropriate officers. Officers can update complaint status, helping citizens track the resolution process.
-
-## Objectives
-
-- Make public issue reporting easier.
-- Improve communication between citizens and authorities.
+## 2. Objectives
+- Make complaint reporting easier.
+- Improve communication with authorities.
 - Provide transparent complaint tracking.
-- Use AI to classify complaints automatically.
-- Help administrators assign complaints to the appropriate departments.
+- Use AI for complaint classification.
 
-## Features
+## 3. Features
+- Citizen Registration and Login
+- Submit Complaints with Photos
+- Location-based Complaint Reporting
+- AI-based Complaint Classification
+- Admin Complaint Verification
+- Officer Assignment
+- Complaint Status Updates
+- Complaint Tracking
 
-### Citizen Module
-- Citizen registration and login.
-- Submit complaints with descriptions and photos.
-- Select location using an interactive map.
-- View submitted complaints.
-- Track complaint status.
+## 4. Modules
+1. Citizen Module
+2. Admin Module
+3. Officer Module
+4. AI Classification Module
 
-### Admin Module
-- Secure admin login.
-- View all submitted complaints.
-- Verify and manage complaints.
-- Assign complaints to officers.
-- Monitor complaint status.
+## 5. Technologies Used
+- Frontend: HTML, CSS, JavaScript
+- Backend: Python Flask
+- Database: PostgreSQL
+- Machine Learning: Scikit-learn
+- Map: Leaflet and OpenStreetMap
 
-### Officer Module
-- Secure officer login.
-- View assigned complaints.
-- Update complaint status.
-- Manage complaint resolution.
+## 6. Working Process
+1. Citizen registers and logs in.
+2. Citizen submits a complaint.
+3. AI predicts the complaint category.
+4. Admin verifies the complaint.
+5. Admin assigns an officer.
+6. Officer updates the complaint status.
+7. Citizen tracks the complaint.
 
-### AI-Based Complaint Classification
-- Automatically predicts complaint categories from descriptions.
-- Supports Road Damage, Garbage, Street Light, and Water Leakage.
-- Helps with complaint categorization and assignment.
+## 7. Future Enhancements
+- Real-time notifications
+- Improved AI classification
+- Advanced analytics dashboard
+- Cloud deployment
 
-## Technologies Used
-
-| Category | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python, Flask |
-| Database | PostgreSQL |
-| Machine Learning | Scikit-learn |
-| AI Model Storage | Joblib |
-| Map Integration | Leaflet, OpenStreetMap |
-| Development Tool | Visual Studio Code |
-
-## Project Structure
-
-```text
-CivicConnect/
-│
-├── app.py
-├── train_ai.py
-├── requirements.txt
-├── civic_model.pkl
-├── civic_vectorizer.pkl
-│
-├── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── citizen_dashboard.html
-│   ├── admin.html
-│   ├── officer_login.html
-│   ├── officer_dashboard.html
-│   ├── create_officer.html
-│   └── success.html
-│
-├── uploads
+## 8. Developed By
+**Mahanisha V**
+Third Year CSE (AI & ML)
