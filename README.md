@@ -45,10 +45,10 @@ and water leakage through a simple online system.
 7. Citizen tracks the complaint.
 
 ## 7. Future Enhancements
-- Real-time notifications
-- Improved AI classification
-- Advanced analytics dashboard
-- Cloud deployment
+- Real-time notifications.
+- Improved AI classification.
+- Advanced analytics dashboard.
+- Cloud deployment.
 
 ## 8. Developed By
 **Mahanisha V**
