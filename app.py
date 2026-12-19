@@ -55,7 +55,7 @@ def officer_required(route_function):
     @wraps(route_function)
     def wrapper(*args, **kwargs):
         if not session.get("officer_id"):
-            return redirect(url_for("officer_login"))
+           return redirect(url_for("officer_login"))
         return route_function(*args, **kwargs)
     return wrapper
 
@@ -254,7 +254,7 @@ def admin_login():
 @admin_required
 def admin_logout():
     session.clear()
-    return redirect(url_for("admin_login"))
+    return redirect(url_for("home"))
 # Create Officer Account (Admin Only)
 @app.route("/create-officer", methods=["GET", "POST"])
 @admin_required
@@ -432,7 +432,7 @@ def officer_update_status(complaint_id):
 @officer_required
 def officer_logout():
     session.clear()
-    return redirect(url_for("officer_login"))
+    return redirect(url_for("home"))
 
 
 # Home Page
