@@ -72,15 +72,23 @@ def citizen_required(route_function):
 
 # Database Connection
 def get_db_connection():
-    conn = psycopg2.connect(
-        host="localhost",
-        database="civicconnect_db",
-        user="postgres",
-        password=os.environ["DB_PASSWORD"],
-        port="5432"
-    )
-    return conn
+    database_url = os.environ.get("DATABASE_URL")
 
+    if database_url:
+        conn = psycopg2.connect(
+            database_url,
+            sslmode="require"
+        )
+    else:
+        conn = psycopg2.connect(
+            host="localhost",
+            database="civicconnect_db",
+            user="postgres",
+            password=os.environ["DB_PASSWORD"],
+            port="5432"
+        )
+
+    return conn
 
 # Citizen Registration
 @app.route("/register", methods=["GET", "POST"])
