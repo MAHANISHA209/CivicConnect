@@ -50,6 +50,8 @@ and water leakage through a simple online system.
 - Advanced analytics dashboard.
 - Cloud deployment.
 
-## 8. Developed By
-**Mahanisha V**
-Third Year CSE (AI & ML)
+## Live Demo
+
+You can access the deployed project here:
+
+https://civicconnect-nzn5.onrender.com/
